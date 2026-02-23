@@ -1,0 +1,11 @@
+gui.py
+gui_test.py
+home.py
+meter.py
+results.py
+test.py
+__pycache__/
+*.pyc
+.env
+venv/
+.env/

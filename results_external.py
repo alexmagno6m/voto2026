@@ -2,7 +2,19 @@ from ttkbootstrap import *
 import psycopg2
 import datetime
 from urllib.parse import urlparse
-url = urlparse("postgresql://barayasuper:6ADOON4PAaFals7RxwzXlfZ2lI9e5eYB@dpg-cuvvi55umphs73cetgq0-a.oregon-postgres.render.com/voto2025")
+from cryptography.fernet import Fernet
+
+key = input("Ingrese clave maestra: ").encode()
+cipher = Fernet(key)
+
+with open("config.enc", "rb") as f:
+    encrypted = f.read()
+
+decrypted = cipher.decrypt(encrypted).decode()
+
+
+
+url = urlparse(decrypted)
 
 color1 = "#2A324B"
 root = Window(themename="darkly")
@@ -17,7 +29,7 @@ progress.grid(column=0, row=0, pady=10, padx=10)
 
 # Definición del id de la fila que queremos recuperar
 def resultados():
-    progress.step(25)
+    progress.step(20)
     progress.update()
     conn = psycopg2.connect(
         database=url.path[1:],
@@ -31,9 +43,9 @@ def resultados():
     cur2 = conn.cursor()
     cur2.execute("SELECT SUM(votes_p) FROM votes")
     resultado = cur2.fetchone()[0]
-    progress.step(25)
+    progress.step(20)
     progress.update()
-    for id in range(1, 14):
+    for id in range(1, 15):
         query = "SELECT * FROM votes WHERE candidate = %s"
         cur.execute(query, (id,))
         fila = cur.fetchone()
@@ -54,7 +66,7 @@ def resultados():
 
     cur.close()
     conn.close()
-    progress.step(11)
+    progress.step(18)
     progress.update()
     hora_actual = datetime.datetime.now().strftime("%H:%M:%S")
     infofinal.set(f' Boletín expedido a las {hora_actual}')

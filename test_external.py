@@ -1,7 +1,16 @@
 import psycopg2
 from tkinter import *
 from urllib.parse import urlparse
-url = urlparse("postgres://barayasuper:xfmF0McmlOLkeNCAkIaDvo8OHf44IpRR@dpg-cnal3nv79t8c73be4kbg-a.oregon-postgres.render.com/dbvoto_0r1v")
+from cryptography.fernet import Fernet
+
+key = input("Ingrese clave maestra: ").encode()
+cipher = Fernet(key)
+
+with open("config.enc", "rb") as f:
+    encrypted = f.read()
+
+decrypted = cipher.decrypt(encrypted).decode()
+url = urlparse(decrypted)
 
 root = Tk()
 test = StringVar()

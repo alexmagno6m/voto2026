@@ -1,9 +1,22 @@
 from PIL import Image
+
+
+
 Image.CUBIC = Image.BICUBIC
 from ttkbootstrap import *
 import datetime
 import psycopg2
 from urllib.parse import urlparse
+from cryptography.fernet import Fernet
+
+key = input("Ingrese clave maestra: ").encode()
+cipher = Fernet(key)
+
+with open("config.enc", "rb") as f:
+    encrypted = f.read()
+
+decrypted = cipher.decrypt(encrypted).decode()
+
 
 root = Window(themename='darkly')
 root.geometry('1366x800')
@@ -12,16 +25,14 @@ abstension_p = DoubleVar(value=100)
 votos_play = DoubleVar(value=100)
 users = IntVar(value=0)
 hora_final = StringVar()
-total = 781
+total = 902
 checkes = 125
 percentage = checkes * 100 / total
 size_meter = 20
-votos_esperados = 792 * 3
+votos_esperados = 902 * 3
 metesize = 230
 
-url = urlparse(
-    "postgresql://barayasuper:6ADOON4PAaFals7RxwzXlfZ2lI9e5eYB@dpg-cuvvi55umphs73cetgq0-a.oregon-postgres.render.com/voto2025")
-
+url = urlparse(decrypted)
 
 def check_stats():
     progress.step(25)
